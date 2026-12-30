@@ -85,6 +85,14 @@ be built for many different charsets. It also is available in two sizes: 1x (8x1
   [windows-1254], [mac-greek], [mac-latin2], [mac-roman], [mac-turkish], [general-punctuation],
   [dec-special-graphics], [powerline]
 
+## License
+
+PSF Nova is free software: you can redistribute it and/or modify it under the terms of the
+[GNU General Public License](./LICENSE), version 2 or, at your option, any later version.
+
+It started as an edited copy of `cp850-8x16.psfu` from [kbd](https://github.com/legionus/kbd), which
+has the same license. Most glyphs have been redrawn since, but some are still from that font.
+
 [cp437]: https://en.wikipedia.org/w/index.php?title=Code_page_437&oldid=1334928329
 [cp737]: https://en.wikipedia.org/w/index.php?title=Code_page_737&oldid=1341919740
 [cp775]:
