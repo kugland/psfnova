@@ -34,7 +34,7 @@ def parse_args():
         nargs="*",
         choices=sorted([c.name for c in Charset.list_all()]),
         help="Additional charsets to include in the font (default: none)",
-        action="append",
+        action="extend",
     )
     parser.add_argument(
         "--extra-glyphs",
@@ -42,6 +42,7 @@ def parse_args():
         type=str,
         nargs="*",
         help="Additional glyph codepoints to include in the font (default: none)",
+        action="extend",
     )
     args = parser.parse_args()
     return args
@@ -54,7 +55,7 @@ def main():
     print(f" - {args.base_charset} (base)")
     if args.additional_charsets:
         for charset in args.additional_charsets:
-            print(f" - {charset[0]}")
+            print(f" - {charset}")
 
     if args.extra_glyphs:
         print("Included extra glyphs:")
@@ -68,7 +69,7 @@ def main():
     font.add_charset(Charset(args.base_charset), use_charset_slots=True)
     if args.additional_charsets:
         for charset_name in args.additional_charsets:
-            font.add_charset(Charset(charset_name[0]), use_charset_slots=False)
+            font.add_charset(Charset(charset_name), use_charset_slots=False)
 
     if args.extra_glyphs:
         for codepoint in args.extra_glyphs:
