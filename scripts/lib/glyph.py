@@ -31,6 +31,12 @@ class Glyph:
         img_path = GLYPHS_DIR / self.size / f"{self.name}.png"
         img = Image.open(img_path).convert("L")
         width, height = img.size
+        expected = (16, 32) if self.size == "2x" else (8, 16)
+        if (width, height) != expected:
+            raise ValueError(
+                f"Glyph '{self.name}'@{self.size} is {width}x{height}, "
+                f"expected {expected[0]}x{expected[1]}"
+            )
         bitmap: Bitmap = []
         for y in range(height):
             row: BitmapRow = []
