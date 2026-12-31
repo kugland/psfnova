@@ -30,7 +30,11 @@
         inherit (pkgs) lib;
         python = pkgs.python314.withPackages (ps: with ps; [pillow types-pillow]);
 
-        src = pkgs.lib.cleanSource ./.;
+        # Only what the font build reads, so unrelated changes don't rebuild the fonts.
+        src = lib.fileset.toSource {
+          root = ./.;
+          fileset = lib.fileset.unions [./scripts ./glyphs ./charsets];
+        };
 
         mkArgs = opt: args: lib.escapeShellArgs (lib.flatten (map (c: [opt c]) args));
 
