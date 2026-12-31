@@ -137,8 +137,8 @@
               help = "Make specimens of the glyphs for visual inspection";
               command = ''
                 cd "$(${pkgs.lib.getExe config.flake-root.package})" &&
-                ${pkgs.imagemagick}/bin/magick montage -background '#d0d0d0' -geometry +1+1 -tile 64x ${./glyphs/1x}/* specimen-1x.png &&
-                ${pkgs.imagemagick}/bin/magick montage -background '#d0d0d0' -geometry +1+1 -tile 64x ${./glyphs/2x}/* specimen-2x.png &&
+                ${pkgs.imagemagick}/bin/magick montage -background '#d0d0d0' -geometry +1+1 -tile 64x glyphs/1x/* specimen-1x.png &&
+                ${pkgs.imagemagick}/bin/magick montage -background '#d0d0d0' -geometry +1+1 -tile 64x glyphs/2x/* specimen-2x.png &&
                 ${pkgs.zopfli}/bin/zopflipng -y specimen-1x.png specimen-1x.png &&
                 ${pkgs.zopfli}/bin/zopflipng -y specimen-2x.png specimen-2x.png
               '';
