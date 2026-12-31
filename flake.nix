@@ -101,11 +101,14 @@
             {
               name = "build-fonts";
               help = "Build the PSF Nova font (default command)";
+              # Build at run time: interpolating the package here would make
+              # `nix develop` build every font.
               command = ''
                 cd "$(${pkgs.lib.getExe config.flake-root.package})" &&
+                out="$(nix build .#psfnova --no-link --print-out-paths)" &&
                 mkdir -p fonts &&
                 rm -f fonts/* &&
-                cp ${self'.packages.psfnova}/* fonts/ &&
+                cp "$out"/* fonts/ &&
                 chmod 644 fonts/*
               '';
             }
