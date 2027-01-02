@@ -7,7 +7,7 @@ import unicodedata
 def get_new_path(glyph_path: Path) -> Path:
     """Extract the Unicode codepoint and name from the filename"""
     if match := re.match(
-        r"(?P<cp>[0-9A-Fa-f]{4}) - (?P<old>.*)[.]\w{3,4}", glyph_path.name
+        r"(?P<cp>[0-9A-Fa-f]{4,6}) - (?P<old>.*)[.]\w{3,4}", glyph_path.name
     ):
         cp = int(match.group("cp"), 16)
         old = match.group("old")
@@ -50,9 +50,9 @@ def process_all_glyphs():
     GLYPHS_DIR = Path(__file__).parent.parent / "glyphs"
     for size in ["1x", "2x"]:
         parent_dir = GLYPHS_DIR / size
-        glyph_files = parent_dir.glob("[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f] *")
-        for glyph_file in glyph_files:
-            process_one_glyph(parent_dir / glyph_file)
+        for digits in range(4, 7):
+            for glyph_file in parent_dir.glob("[0-9A-Fa-f]" * digits + " *"):
+                process_one_glyph(parent_dir / glyph_file)
 
 
 def main():
